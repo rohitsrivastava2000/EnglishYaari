@@ -1,0 +1,96 @@
+spring:
+  application:
+    name: englishyaari-backend
+  
+  # Use H2 for development, PostgreSQL for production
+  profiles:
+    active: dev
+  
+  # JPA Configuration
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+        use_sql_comments: false
+        jdbc:
+          batch_size: 20
+          fetch_size: 50
+        order_inserts: true
+        order_updates: true
+    show-sql: true
+    open-in-view: false
+
+  # H2 Database for development
+  datasource:
+    url: jdbc:h2:mem:englishyaari;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password: 
+    driver-class-name: org.h2.Driver
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  # Redis Configuration (disabled for now)
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 2000
+
+  # Jackson Configuration
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+    deserialization:
+      adjust-dates-to-context-timezone: false
+    date-format: yyyy-MM-dd
+    time-zone: Asia/Kolkata
+
+# Server Configuration
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+  compression:
+    enabled: true
+    min-response-size: 1024
+  error:
+    include-message: always
+    include-binding-errors: always
+
+# Logging
+logging:
+  level:
+    root: INFO
+    com.englishyaari: DEBUG
+    org.springframework.web: INFO
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+# JWT Configuration
+jwt:
+  secret: englishyaari-secret-key-for-jwt-authentication-min-256-bits
+  expiration: 1800000 # 30 minutes in milliseconds
+  refresh-expiration: 604800000 # 7 days in milliseconds
+
+# Razorpay Configuration
+razorpay:
+  key-id: ${RAZORPAY_KEY_ID:rzp_test_xxxx}
+  key-secret: ${RAZORPAY_KEY_SECRET:xxxx}
+
+# Application Configuration
+app:
+  name: EnglishYaari
+  version: 1.0.0
+  api-version: v1
+  max-file-size: 10485760 # 10MB in bytes
+  allowed-file-types: jpg,jpeg,png,gif,pdf,mp4,mov
+  otp-expiry-seconds: 600
+  otp-resend-seconds: 30
